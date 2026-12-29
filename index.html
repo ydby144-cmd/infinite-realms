@@ -717,7 +717,7 @@ const top5=l=>ordered(l).slice(0,5).map((p,i)=>({...p,rank:i+1}));
 function render(){
  root.innerHTML=`<div class="wrap"><div class="section-kicker">04 / Пантеон</div><h2>Пантеон магии</h2><div class="pn-tabs"><button class="pn-tab" data-view="world" aria-pressed="${view==='world'}">Мировой</button><button class="pn-tab" data-view="players" aria-pressed="${view==='players'}">Игроки</button></div><div class="pn-stage"></div><div class="pn-btns"></div><div class="section-kicker pn-second">05 / Статистика</div><h2>Магия в мире</h2><div class="pn-total"></div><div class="pn-map" aria-hidden="true"></div><div class="pn-legend"></div></div><dialog class="pn-doc"></dialog><dialog class="pn-edit"></dialog>`;
  root.querySelectorAll('.pn-tab').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;render()}));
- root.querySelector('.pn-second').hidden=view==='players';root.querySelector('.pn-second').nextElementSibling.hidden=view==='players';root.querySelector('.pn-total').hidden=view==='players';root.querySelector('.pn-map').hidden=view==='players';root.querySelector('.pn-legend').hidden=view==='players';
+ root.querySelector('.pn-second').hidden=false;root.querySelector('.pn-second').nextElementSibling.hidden=false;root.querySelector('.pn-total').hidden=false;root.querySelector('.pn-map').hidden=false;root.querySelector('.pn-legend').hidden=false;
  const H=[1,.74,.62,.48,.38],roster=view==='players'?top5(data.players):data.pantheon;
  if(view==='players'&&!roster.length) $('.pn-stage').append(el('div','pn-empty','В пантеоне игроков пока нет записей. Добавьте участников через редактор.'));
  [...roster].sort((a,b)=>a.rank-b.rank).forEach(p=>{
@@ -1657,7 +1657,6 @@ const lock=()=>{document.querySelectorAll(q).forEach(e=>{if(e.dataset.stub)retur
 lock();addEventListener('load',lock);new MutationObserver(lock).observe(document.body,{childList:true,subtree:true})})();</script>
 <style>[data-stub]{display:none!important}button,.pn-tab{touch-action:manipulation}img{max-width:100%}</style>
 <style id="pn-level">
-#pantheon [hidden],#pantheon .pn-second[hidden]~*{display:none!important}
 #pantheon .pn-stage .pn-spot{align-self:flex-end!important;margin-bottom:0!important;top:auto!important;bottom:0!important;translate:none!important}
 @media(min-width:701px){#pantheon .pn-stage .pn-spot:is([data-t=sun],[data-t=nazarick]){margin-bottom:13px!important}}
 </style>
